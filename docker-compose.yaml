@@ -1,0 +1,25 @@
+services:
+  frontend:
+    build: ./Frontend
+    container_name: task-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./Backend
+    container_name: task-backend
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+  
+  mongodb:
+    image: mongo:8
+    container_name: task-mongodb
+    volumes:
+      - mongodb_data:/data/db
+    
+volumes:
+  mongodb_data:
