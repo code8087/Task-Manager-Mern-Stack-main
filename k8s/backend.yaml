@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    containers:
+      - name: backend
+        image: fhodam/task-backend:latest
+
+        ports:
+          - containerPort: 3000
+
+        env:
+          - name: PORT
+            value: "3000"
+          - name: MONGO_URL
+            value: "mongodb://mongodb-service:27017/taskmanager"
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: backend-service
+
+spec:
+  selector:
+    app: backend
+
+  ports:
+    - port: 3000
+      targetPort: 3000

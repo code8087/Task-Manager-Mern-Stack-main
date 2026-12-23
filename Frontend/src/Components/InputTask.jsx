@@ -13,7 +13,7 @@ const InputTask = ({ onGetTasks }) => {
 
     axios
       .post(
-        "https://task-manager-alyconr.1.us-1.fl0.io/api/v1/tasks",
+        "/api/v1/tasks",
         newTask,
         {
           headers: {

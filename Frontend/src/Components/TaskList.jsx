@@ -12,7 +12,7 @@ const TaskList = ({ title }) => {
   // Function to get tasks
   const getTasks = () => {
     axios
-      .get("https://task-manager-alyconr.1.us-1.fl0.io/api/v1/tasks")
+      .get("/api/v1/tasks")
       .then((response) => {
         // Update the tasks state with the fetched data
         setTasks(response.data.tasks);
@@ -25,7 +25,7 @@ const TaskList = ({ title }) => {
   // Function to delete tasks
   const deleteTask = (id) => {
     axios
-      .delete(`https://task-manager-alyconr.1.us-1.fl0.io/api/v1/tasks/${id}`)
+      .delete(`/api/v1/tasks/${id}`)
       .then((response) => {
         console.log(response);
         getTasks();
@@ -48,7 +48,7 @@ const TaskList = ({ title }) => {
   // Function to delete all tasks
   const deleteAllTasks = () => {
     axios
-      .delete("https://task-manager-alyconr.1.us-1.fl0.io/api/v1/tasks")
+      .delete("/api/v1/tasks")
       .then(() => {
         getTasks();
         toast("💥 All Tasks deleted Successfully!", {
@@ -70,7 +70,7 @@ const TaskList = ({ title }) => {
   // Toggle the checkbox when clicked
   const toggleCheckbox = (id, completed) => {
     axios
-      .patch(`https://task-manager-alyconr.1.us-1.fl0.io/api/v1/tasks/${id}`, { completed: !completed }, {
+      .patch(`/api/v1/tasks/${id}`, { completed: !completed }, {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
