@@ -16,18 +16,18 @@ spec:
       labels:
         app: backend
 
-    containers:
-      - name: backend
-        image: fhodam/task-backend:latest
-
-        ports:
-          - containerPort: 3000
-
-        env:
-          - name: PORT
-            value: "3000"
-          - name: MONGO_URL
-            value: "mongodb://mongodb-service:27017/taskmanager"
+    spec:
+      containers:
+        - name: backend
+          image: fhodam/task-manager-mern-stack-main-backend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: MONGO_URL
+              value: "mongodb://mongodb-service:27017/taskmanager"
+          imagePullPolicy: IfNotPresent
 
 ---
 

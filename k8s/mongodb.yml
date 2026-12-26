@@ -6,6 +6,7 @@ metadata:
 
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: mongodb
@@ -19,20 +20,17 @@ spec:
       containers:
         - name: mongodb
           image: mongo:8
-
           ports:
             - containerPort: 27017
-
           volumeMounts:
             - name: mongo-storage
               mountPath: /data/db
-
-      volume:
+      volumes:
         - name: mongo-storage
           emptyDir: {}
 
----
 
+---
 apiVersion: v1
 kind: Service
 
@@ -42,6 +40,7 @@ metadata:
 spec:
   selector:
     app: mongodb
+
   ports:
     - port: 27017
       targetPort: 27017
